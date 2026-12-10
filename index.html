@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Abdirashid I.H — WordPress & Elementor Designer</title>
+    <title>Abdirashid I. — Digital Builder & Web Designer</title>
     <link
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap"
       rel="stylesheet"
@@ -106,7 +106,7 @@
               class="hero-photo"
             />
             <div class="photo-badge-bottom">
-              <div class="pb-name">Abdirashid I.H</div>
+              <div class="pb-name">Abdirashid I.</div>
               <div class="pb-role">Web Designer &amp; Trainer</div>
               <div class="pb-loc">Nairobi, Kenya</div>
             </div>
@@ -394,10 +394,9 @@
       <div class="proj-wrap">
         <div class="proj-hd reveal">
           <span class="eyebrow">Featured Projects</span>
-          <h2 class="sh">7 Live Website Designs</h2>
+          <h2 class="sh">8 Featured Projects</h2>
           <p class="sb">
-            Production-ready websites across 7 industries — each built with
-            WordPress, Elementor &amp; WooCommerce.
+            Selected digital projects spanning web design, AI-assisted builds, e-commerce and online business support.
           </p>
           <div class="proj-tabs">
             <button class="ptab active" data-filter="all">All Projects</button>
@@ -666,6 +665,26 @@
               </div>
             </div>
           </div>
+
+          <div class="pcard reveal card-3d pawli-project" data-cat="ecom">
+            <a href="https://wg02x6-yg.myshopify.com/" target="_blank" rel="noopener noreferrer" class="pawli-project-link" aria-label="Visit PAWLI Shopify project">
+              <div class="pimg pawli-art" role="img" aria-label="PAWLI pet-care e-commerce project illustration">
+                <div class="pawli-mark"><span class="pawli-paw">●</span><strong>PAWLI</strong><small>Smarter Litter. Happier Cats.</small></div>
+                <div class="pawli-caption">CANADIAN PET E-COMMERCE</div>
+                <div class="pimg-overlay"><span class="pimg-label">Shopify &amp; Affiliate Project</span></div>
+              </div>
+            </a>
+            <div class="pinf">
+              <div class="parr">↗</div>
+              <div class="ptag">E-Commerce</div>
+              <div class="ptitle">PAWLI — Automatic Litter Box Reviews</div>
+              <p class="pdesc">Canadian-focused automatic litter box reviews, product comparisons, buying guides and Amazon.ca affiliate content for cat owners.</p>
+              <div class="ptech">
+                <span class="tech">Shopify</span><span class="tech">E-Commerce</span><span class="tech">Content</span><span class="tech">Affiliate Marketing</span>
+              </div>
+              <a class="pawli-visit" href="https://wg02x6-yg.myshopify.com/" target="_blank" rel="noopener noreferrer">Visit live PAWLI website ↗</a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -916,17 +935,14 @@
               <div class="fg">
                 <label>Project Type *</label>
                 <select id="ptype">
-                  <option value="">— Select project type —</option>
-                  <option>Taxi / Booking System Website</option>
-                  <option>Man &amp; Van Service Website</option>
-                  <option>WooCommerce E-Commerce Store</option>
-                  <option>Restaurant / Food Ordering Site</option>
-                  <option>Real Estate Platform</option>
-                  <option>E-Learning / LMS Platform</option>
-                  <option>Travel &amp; Tour Agency Website</option>
-                  <option>Creative Portfolio Website</option>
-                  <option>Corporate / Business Website</option>
-                  <option>Other</option>
+                  <option value="">— Select a service or project type —</option>
+                  <option>Business website experiences</option>
+                  <option>HTML5 / CSS3 website development</option>
+                  <option>WordPress</option><option>Elementor</option><option>Responsive design</option>
+                  <option>AI-assisted website builds</option><option>AI tools</option><option>Prompt engineering</option><option>Website QA &amp; testing</option>
+                  <option>E-commerce support</option><option>WooCommerce</option><option>Shopify</option><option>PAWLI-style pet e-commerce</option>
+                  <option>Digital operations &amp; data</option><option>Microsoft Excel</option><option>Data cleaning</option><option>Documentation &amp; administration</option>
+                  <option>Project coordination</option><option>Digital skills training</option><option>Other</option>
                 </select>
               </div>
               <div class="budget-row">
@@ -1031,7 +1047,7 @@
                     font-weight: 400;
                     color: var(--ts);
                   "
-                  >I agree that Abdirashid I.H will contact me regarding this
+                  >I agree that Abdirashid I. will contact me regarding this
                   project inquiry. No spam, ever.</label
                 >
               </div>
@@ -1263,19 +1279,18 @@
       }
 
       /* FORM SUBMIT */
-      function submitForm() {
+      async function submitForm() {
         const req = [
           { id: "fname", label: "First Name" },
           { id: "lname", label: "Last Name" },
           { id: "email", label: "Email" },
           { id: "ptype", label: "Project Type" },
-          { id: "desc", label: "Project Description" },
+          { id: "desc", label: "Project Description" }
         ];
         for (const f of req) {
           const el = document.getElementById(f.id);
-          if (!el.value.trim()) {
-            el.style.borderColor = "#ff4444";
-            el.focus();
+          if (!el || !el.value.trim()) {
+            if (el) { el.style.borderColor = "#ef4444"; el.focus(); }
             alert("Please fill in: " + f.label);
             return;
           }
@@ -1285,15 +1300,52 @@
           alert("Please agree to be contacted.");
           return;
         }
+        const value = id => (document.getElementById(id)?.value || "").trim();
         const btn = document.getElementById("submitBtn");
-        btn.textContent = "Sending...";
+        const original = btn.textContent;
+        btn.textContent = "Sending securely…";
         btn.disabled = true;
-        btn.style.opacity = ".7";
-        setTimeout(() => {
+        try {
+          const response = await fetch("/api/requests", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              name: value("fname") + " " + value("lname"),
+              email: value("email"),
+              phone: value("phone"),
+              country: value("country"),
+              topic: value("ptype"),
+              budget: value("budget"),
+              timeline: value("timeline"),
+              details: value("desc"),
+              reference: value("reflink"),
+              requestType: "project"
+            })
+          });
+          const result = await response.json().catch(() => ({}));
+          if (!response.ok) throw new Error(result.error || "Your request could not be sent.");
           document.getElementById("formContent").style.display = "none";
           document.getElementById("formSuccess").style.display = "block";
-        }, 1600);
+        } catch (error) {
+          alert(error.message || "Unable to send your request. Please try again later.");
+          btn.textContent = original;
+          btn.disabled = false;
+        }
       }
+    
+      document.addEventListener("click", event => {
+        const card = event.target.closest(".pcard");
+        if (!card || event.target.closest("a")) return;
+        const title = card.querySelector(".ptitle")?.textContent?.trim();
+        if (!title) return;
+        const select = document.getElementById("ptype");
+        if (select) {
+          const option = [...select.options].find(o => o.text.trim().toLowerCase() === title.toLowerCase());
+          if (option) select.value = option.value;
+        }
+        document.getElementById("booking")?.scrollIntoView({behavior:"smooth"});
+      });
+
     </script>
   </body>
 </html>
