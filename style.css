@@ -1631,3 +1631,16 @@ input:focus,select:focus,textarea:focus { border-color:#65df98 !important; box-s
 #hero .hero-visual{display:none}
 #hero .hero-text::after{content:"W     E     S     A     H     C";display:flex;align-items:center;justify-content:center;width:min(620px,92vw);min-height:74px;padding:0 1rem;border-radius:999px;color:#8c594d;font:600 1.15rem/1 var(--fd);letter-spacing:.55em;white-space:pre;background:radial-gradient(circle at 8% 50%,#f6d8d0 0 25px,#fff 26px 29px,transparent 30px),radial-gradient(circle at 25% 50%,#f0e4d7 0 25px,#fff 26px 29px,transparent 30px),radial-gradient(circle at 42% 50%,#dce9e3 0 25px,#fff 26px 29px,transparent 30px),radial-gradient(circle at 59% 50%,#f3e1e5 0 25px,#fff 26px 29px,transparent 30px),radial-gradient(circle at 76% 50%,#e1e5f1 0 25px,#fff 26px 29px,transparent 30px),radial-gradient(circle at 93% 50%,#eee3d5 0 25px,#fff 26px 29px,transparent 30px);box-shadow:0 10px 35px rgba(80,45,35,.06)}
 @media(max-width:640px){#hero{min-height:680px;padding:108px 6% 48px}#hero .hero-name{font-size:clamp(2.65rem,12vw,4rem)}#hero .hero-summary{font-size:.93rem}#hero .hero-btns{gap:.65rem}#hero .btn-primary,#hero .btn-outline{padding:.76rem 1.15rem;font-size:.83rem}#hero .hero-text::after{min-height:62px;font-size:.9rem;letter-spacing:.42em}}
+
+/* Match navigation to the light hero */
+nav{background:rgba(255,255,255,.94);border-bottom:1px solid rgba(35,35,35,.08);box-shadow:0 4px 22px rgba(20,20,20,.025)}
+nav.scrolled{background:rgba(255,255,255,.98)}
+.nav-logo{color:#242424}
+.nav-logo span{color:#b85d48}
+.nav-links a{color:#555}
+.nav-links a:hover{color:#a95340}
+.hamburger span{background:#333}
+.mobile-nav{background:rgba(255,255,255,.98);border-bottom:1px solid #eee}
+.mobile-nav a{color:#444;border-bottom-color:#eee}
+.mobile-nav a:hover{color:#a95340}
+.mobile-nav .mobile-cta{color:#fff;background:#b85d48}
